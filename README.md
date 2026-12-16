@@ -14,6 +14,10 @@ This adds the tap and installs tsflash together with `rpiboot`. Later releases a
 
 ## Maintenance
 
-- `.github/workflows/autobump.yml` checks the tsflash GitHub releases daily (`livecheck`) and opens a pull request that updates `url`, `sha256` and the Python resources.
-- `.github/workflows/tests.yml` runs `brew test-bot` on every pull request: it audits, builds and tests the formula on macOS and Linux. Merge the pull request once it passes.
-- To bump by hand: `brew bump-formula-pr --version X.Y.Z trackIT-Systems/tap/tsflash`.
+The formula is updated by hand after each tsflash release (see "Versioning" in the [tsflash README](https://github.com/trackIT-Systems/tsflash#versioning)):
+
+```bash
+brew bump-formula-pr --no-fork --version X.Y.Z trackIT-Systems/tap/tsflash
+```
+
+This opens a pull request here that updates `url`, `sha256` and the Python resources. `.github/workflows/tests.yml` runs `brew test-bot` on it (audit, build and test on macOS and Linux); merge it once it passes, and users get the release with `brew upgrade`.
