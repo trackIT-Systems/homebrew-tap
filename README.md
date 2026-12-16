@@ -1,0 +1,19 @@
+# trackIT Systems Homebrew Tap
+
+Homebrew formulae for trackIT Systems tools.
+
+## tsflash
+
+[tsflash](https://github.com/trackIT-Systems/tsflash) flashes OS images to SD cards and Raspberry Pis connected to a USB hub, many in parallel.
+
+```bash
+brew install trackIT-Systems/tap/tsflash
+```
+
+This adds the tap and installs tsflash together with `rpiboot`. Later releases arrive with `brew upgrade`.
+
+## Maintenance
+
+- `.github/workflows/autobump.yml` checks the tsflash GitHub releases daily (`livecheck`) and opens a pull request that updates `url`, `sha256` and the Python resources.
+- `.github/workflows/tests.yml` runs `brew test-bot` on every pull request: it audits, builds and tests the formula on macOS and Linux. Merge the pull request once it passes.
+- To bump by hand: `brew bump-formula-pr --version X.Y.Z trackIT-Systems/tap/tsflash`.
